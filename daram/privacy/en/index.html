@@ -12,8 +12,8 @@
 <nav class="top"><a href="/daram/">← Daram</a> · <a href="/daram/privacy/">한국어</a></nav>
 <!-- 이 파일은 scripts/build_privacy.py로 만든다. 직접 고치지 말고 다람 저장소의 원본을 고친 뒤 다시 만든다. -->
 <h1>Privacy Policy for Daram</h1>
-<p><strong>Last Updated:</strong> November 24, 2026<br>
-<strong>Effective Date:</strong> November 24, 2026<br></p>
+<p><strong>Last Updated:</strong> December 15, 2026<br>
+<strong>Effective Date:</strong> December 15, 2026<br></p>
 <p><strong>Daram ("the App", "we", "our")</strong> values and respects your privacy. This Privacy Policy explains how information is handled when you use the Daram iOS application.</p>
 <hr>
 <h2>1. Core Principle: On-Device &amp; Serverless</h2>
@@ -21,11 +21,15 @@
 <ul>
 <li><strong>No External Backend Servers</strong>: We do not operate external database servers that store or collect your financial or personal transactions.
 </li>
-<li><strong>On-Device Storage</strong>: Your ledger entries (expenses, income, amounts, categories, payment methods, notes) are stored locally on your device using encrypted Apple frameworks (Core Data).
+<li><strong>On-Device Storage</strong>: By default, your ledger entries (expenses, income, amounts, categories, payment methods, notes) are stored on your device (Core Data) and protected by iOS Data Protection. If you use iCloud sync or shared ledgers, they are also stored in your own iCloud account (see 2-A).
+</li>
+<li><strong>On-Device Sentence Input</strong>: A one-line entry such as "lunch gimbap 8000" is read only on your device, by Apple's on-device language model (Foundation Models in Apple Intelligence) and the app's own rules. It is never sent to an external server.
 </li>
 <li><strong>On-Device Parsing</strong>: Photos of receipts, card statements, or SMS messages are processed locally on your device using Apple's Vision and text parsing algorithms. No images or text copies are transmitted to external servers.
 </li>
 <li><strong>Notification Inbox (only if you turn on auto-record from notifications)</strong>: If you create a Shortcuts automation that passes your card app's payment notifications to Daram, the notification title and body are kept on your device in the app group storage as a "notification inbox" (up to 1,000 items; the oldest are removed first). This text is never synced to iCloud or sent anywhere, and only the entries you confirm are saved to your ledger. You can delete it from the notification inbox screen; it is also deleted when you reset the ledger or delete the app. Without such an automation, Daram reads no notifications.
+</li>
+<li><strong>Ledger Invite Links</strong>: When you share a ledger, the invite link goes through a Daram web page (jeongeuiseong.github.io, hosted on GitHub Pages) and then to the iCloud share link. The share link and its expiry time are carried after the <code>#</code> in the address, so they are read only inside your browser and are never sent to the web server. Invite links stop working 24 hours after they are made.
 </li>
 <li><strong>Recognition Failure Reports (only when you send them)</strong>: If Daram cannot read a payment SMS or screenshot, you can tap "Report to developer" to open a pre-filled email in your Mail app. The SMS text is included with digits and names masked, and screenshots are attached as-is. Nothing is sent unless you review the email and tap Send yourself; the app never sends it automatically. Reports go to the developer's email (<a href="mailto:daram.space@gmail.com">daram.space@gmail.com</a>), are used only to improve recognition, and are deleted once that work is done. You may request deletion at any time by email.
 </li></ul>
@@ -39,16 +43,16 @@
 </li>
 <li><strong>iCloud Sync and Sharing (Optional)</strong>: If you choose to enable iCloud synchronization or shared ledgers, your data is securely stored and synchronized through <strong>Apple's iCloud (CloudKit)</strong> service under your own Apple ID account. The developer cannot access or view your private iCloud data.
 </li></ul>
-<h3>B. In-App Purchases and Subscriptions</h3>
+<h3>B. In-App Purchases</h3>
 <ul>
-<li><strong>Data processed</strong>: Subscription status (e.g., Daram Premium), transaction date, anonymous receipt tokens.
+<li><strong>Data processed</strong>: Whether you bought the one-time purchase "Remove Ads &amp; All Features", the purchase date, the transaction identifier, and whether it was refunded. Purchases shared through Family Sharing or redeemed with an offer code are checked the same way.
 </li>
-<li><strong>Processor</strong>: <strong>Apple Inc. (StoreKit)</strong>.
+<li><strong>Processor</strong>: <strong>Apple Inc. (StoreKit)</strong>. Daram only checks the purchase status that Apple reports to your device, and keeps it in on-device storage shared by the app and its widgets (app group).
 </li>
 <li>We do not collect or store your credit card or financial billing information. All purchase transactions are handled securely by Apple.
 </li></ul>
-<h3>C. Advertising and Diagnostics (Free Version Only)</h3>
-<p>The free version of Daram uses <strong>Google Mobile Ads (AdMob)</strong> to display banner, native, and rewarded ads.</p>
+<h3>C. Advertising and Diagnostics (Only Without the Purchase)</h3>
+<p>If you have not bought "Remove Ads &amp; All Features", Daram uses <strong>Google Mobile Ads (AdMob)</strong> to display banner, native, and rewarded ads.</p>
 <ul>
 <li><strong>Data collected by Google</strong>:
 <ul>
@@ -71,9 +75,26 @@
 <th>Information Handled</th>
 <th>Policy Link</th>
 </tr></thead><tbody>
-<tr><td><strong>Apple Inc.</strong></td><td>CloudKit Sync, In-App Purchases</td><td>Encrypted Ledger Data, Subscription Status</td><td><a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Privacy Policy</a></td></tr>
+<tr><td><strong>Apple Inc.</strong></td><td>CloudKit Sync, In-App Purchases</td><td>Encrypted Ledger Data, Purchase Status</td><td><a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Privacy Policy</a></td></tr>
 <tr><td><strong>Google LLC (AdMob)</strong></td><td>In-App Advertisements</td><td>Device Identifiers (if permitted), Ad Interactions</td><td><a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a></td></tr>
 </tbody></table></div>
+<h3>International Data Transfers</h3>
+<p>Both providers are located outside Korea, so the information below may be transferred abroad while you use the App. Daram does not collect and send this information itself; each provider's feature (iCloud, In-App Purchase, ads SDK) sends it from your device over the network.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Recipient</th>
+<th>Country</th>
+<th>Information</th>
+<th>Purpose</th>
+<th>When and How</th>
+<th>Retention</th>
+</tr></thead><tbody>
+<tr><td><strong>Apple Inc.</strong></td><td>United States and other countries with Apple data centers</td><td>Ledger sync and sharing data, purchase status</td><td>iCloud sync and sharing, In-App Purchase</td><td>When you turn on iCloud or make a purchase, sent encrypted over the network</td><td>Until you delete your Apple Account or delete the data from iCloud</td></tr>
+<tr><td><strong>Google LLC</strong></td><td>United States and other countries with Google data centers</td><td>Device identifiers (IDFA if permitted), ad diagnostics, IP address</td><td>Showing ads and measuring ad performance</td><td>When ads load, sent encrypted over the network</td><td>As described in Google's Privacy Policy</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>How to refuse</strong>: If you do not use iCloud sync or shared ledgers, your ledger data is not transferred abroad. You can turn off ad tracking in <code>iOS Settings &gt; Privacy &amp; Security &gt; Tracking</code>, and buying "Remove Ads &amp; All Features" stops ads from being shown. All basic ledger features keep working either way.
+</li></ul>
 <hr>
 <h2>4. Data Retention and Deletion</h2>
 <ul>
@@ -100,11 +121,11 @@
 <ul>
 <li><strong>Application</strong>: Daram (다람)
 </li>
-<li><strong>Developer</strong>: Euisung Jung
+<li><strong>Operator</strong>: 다람스페이스 (Daramspace)
 </li>
 <li><strong>Email</strong>: <a href="mailto:daram.space@gmail.com">daram.space@gmail.com</a>
 </li></ul>
 </main>
-<footer>© 2026 Euisung Jung</footer>
+<footer>© 2026 다람스페이스</footer>
 </body>
 </html>

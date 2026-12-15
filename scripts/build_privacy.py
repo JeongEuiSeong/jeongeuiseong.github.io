@@ -145,7 +145,7 @@ TEMPLATE = """<!DOCTYPE html>
 <!-- 이 파일은 scripts/build_privacy.py로 만든다. 직접 고치지 말고 다람 저장소의 원본을 고친 뒤 다시 만든다. -->
 {body}
 </main>
-<footer>© 2026 Euisung Jung</footer>
+<footer>© 2026 다람스페이스</footer>
 </body>
 </html>
 """
