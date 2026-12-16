@@ -12,8 +12,8 @@
 <nav class="top"><a href="/daram/">← Daram</a> · <a href="/daram/privacy/">한국어</a></nav>
 <!-- 이 파일은 scripts/build_privacy.py로 만든다. 직접 고치지 말고 다람 저장소의 원본을 고친 뒤 다시 만든다. -->
 <h1>Privacy Policy for Daram</h1>
-<p><strong>Last Updated:</strong> December 15, 2026<br>
-<strong>Effective Date:</strong> December 15, 2026<br></p>
+<p><strong>Last Updated:</strong> December 16, 2026<br>
+<strong>Effective Date:</strong> December 16, 2026<br></p>
 <p><strong>Daram ("the App", "we", "our")</strong> values and respects your privacy. This Privacy Policy explains how information is handled when you use the Daram iOS application.</p>
 <hr>
 <h2>1. Core Principle: On-Device &amp; Serverless</h2>
@@ -22,6 +22,12 @@
 <li><strong>No External Backend Servers</strong>: We do not operate external database servers that store or collect your financial or personal transactions.
 </li>
 <li><strong>On-Device Storage</strong>: By default, your ledger entries (expenses, income, amounts, categories, payment methods, notes) are stored on your device (Core Data) and protected by iOS Data Protection. If you use iCloud sync or shared ledgers, they are also stored in your own iCloud account (see 2-A).
+</li>
+<li><strong>Settings Backup</strong>: So they can be restored if you reinstall the app, a few app settings (your nickname, daily reminder settings, appearance, seasonal icon setting, and the words you exclude from notification auto-record) are backed up to your own iCloud key-value storage. The developer and third parties cannot access them.
+</li>
+<li><strong>Ledger Backup</strong>: So lost entries can be restored, copies of your ledgers are kept on your device and in your own private iCloud (CloudKit). Each device keeps about the last 14 days of backups; if many entries disappear at once, the backup from just before that is kept for 90 days. The most recent backup is kept even after these periods. Backups uploaded by other devices on the same iCloud account (including old ones) are kept for 60 days. You can turn off iCloud backups, or delete all backups, in <code>Settings &gt; Backup &amp; Restore</code> in the app. The developer and third parties cannot access them.
+</li>
+<li><strong>Backups of Shared Ledgers</strong>: While a ledger is shared, the owner and each participant keep backups of it on their own devices and iCloud. If a participant leaves, that participant's backups are deleted. If the owner stops sharing, participants' backups are hidden right away and deleted after 7 days.
 </li>
 <li><strong>On-Device Sentence Input</strong>: A one-line entry such as "lunch gimbap 8000" is read only on your device, by Apple's on-device language model (Foundation Models in Apple Intelligence) and the app's own rules. It is never sent to an external server.
 </li>
@@ -75,7 +81,7 @@
 <th>Information Handled</th>
 <th>Policy Link</th>
 </tr></thead><tbody>
-<tr><td><strong>Apple Inc.</strong></td><td>CloudKit Sync, In-App Purchases</td><td>Encrypted Ledger Data, Purchase Status</td><td><a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Privacy Policy</a></td></tr>
+<tr><td><strong>Apple Inc.</strong></td><td>CloudKit Sync and Backup, In-App Purchases</td><td>Encrypted Ledger Data and Backups, Purchase Status</td><td><a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Privacy Policy</a></td></tr>
 <tr><td><strong>Google LLC (AdMob)</strong></td><td>In-App Advertisements</td><td>Device Identifiers (if permitted), Ad Interactions</td><td><a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a></td></tr>
 </tbody></table></div>
 <h3>International Data Transfers</h3>
@@ -89,7 +95,7 @@
 <th>When and How</th>
 <th>Retention</th>
 </tr></thead><tbody>
-<tr><td><strong>Apple Inc.</strong></td><td>United States and other countries with Apple data centers</td><td>Ledger sync and sharing data, purchase status</td><td>iCloud sync and sharing, In-App Purchase</td><td>When you turn on iCloud or make a purchase, sent encrypted over the network</td><td>Until you delete your Apple Account or delete the data from iCloud</td></tr>
+<tr><td><strong>Apple Inc.</strong></td><td>United States and other countries with Apple data centers</td><td>Ledger sync and sharing data, ledger backups, purchase status</td><td>iCloud sync, sharing and backup, In-App Purchase</td><td>When you turn on iCloud or make a purchase, sent encrypted over the network</td><td>Until you delete your Apple Account or delete the data from iCloud</td></tr>
 <tr><td><strong>Google LLC</strong></td><td>United States and other countries with Google data centers</td><td>Device identifiers (IDFA if permitted), ad diagnostics, IP address</td><td>Showing ads and measuring ad performance</td><td>When ads load, sent encrypted over the network</td><td>As described in Google's Privacy Policy</td></tr>
 </tbody></table></div>
 <ul>
@@ -98,7 +104,7 @@
 <hr>
 <h2>4. Data Retention and Deletion</h2>
 <ul>
-<li><strong>Local Data</strong>: Deleting the Daram application from your device immediately and permanently deletes all locally stored data.
+<li><strong>Local Data</strong>: Deleting the Daram application from your device immediately and permanently deletes all locally stored data, including backups on the device. Resetting the ledger in the app deletes the ledger data right away, but backups stay for the periods above in case it was a mistake; use <code>Settings &gt; Backup &amp; Restore &gt; Delete All Backups</code> in the app to delete them right away.
 </li>
 <li><strong>iCloud Data</strong>: You can manage and delete your synchronized iCloud data anytime via <code>iOS Settings &gt; [Your Name] &gt; iCloud &gt; Manage Account Storage &gt; Daram</code>.
 </li></ul>
